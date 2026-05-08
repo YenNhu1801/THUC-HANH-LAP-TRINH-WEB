@@ -1,0 +1,217 @@
+﻿@model NguyenThiYenNhu.SachOnline.Models.SACH
+
+@{
+    ViewBag.Title = "ChiTietSach";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef5ff, #f8fbff);
+        font-family: Arial, sans-serif;
+    }
+
+    .book-detail-container {
+        width: 95%;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 24px;
+        padding: 35px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .detail-title {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 35px;
+    }
+
+    .book-image-box {
+        text-align: center;
+    }
+
+    .book-image {
+        width: 100%;
+        max-width: 330px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        transition: 0.3s;
+    }
+
+        .book-image:hover {
+            transform: scale(1.03);
+        }
+
+    .book-info {
+        padding: 10px 20px;
+    }
+
+    .book-name {
+        font-size: 34px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 20px;
+    }
+
+    .book-meta {
+        background: #f4f9ff;
+        padding: 15px 18px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        font-size: 16px;
+    }
+
+    .book-price {
+        color: #e53935;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .desc-title {
+        margin-top: 25px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 15px;
+    }
+
+    .book-description {
+        line-height: 1.9;
+        text-align: justify;
+        font-size: 15px;
+        color: #444;
+        background: #fafcff;
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid #edf2f7;
+    }
+
+    .book-action {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-custom {
+        padding: 14px 24px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .btn-back {
+        background: #eef3f8;
+        color: #333;
+    }
+
+        .btn-back:hover {
+            background: #dde7f0;
+            color: #000;
+        }
+
+    .btn-cart {
+        background: linear-gradient(135deg, #1565c0, #42a5f5);
+        color: white;
+    }
+
+        .btn-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(25,118,210,0.3);
+            color: white;
+        }
+
+    @@media(max-width: 768px) {
+        .book-info {
+            margin-top: 25px;
+            padding: 0;
+        }
+
+        .book-name {
+            font-size: 28px;
+        }
+
+        .detail-title {
+            font-size: 30px;
+        }
+
+        .book-action {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="book-detail-container">
+
+    <div class="detail-title">
+        TH&#212;NG TIN CHI TI&#7870;T S&#193;CH
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="book-image-box">
+                <img src="~/Images/@Model.AnhBia"
+                     class="book-image" />
+            </div>
+        </div>
+
+        <div class="col-md-8">
+
+            <div class="book-info">
+
+                <div class="book-name">
+                    @Model.TenSach
+                </div>
+
+                <div class="book-meta">
+                    <strong>Ng&#224;y c&#7853;p nh&#7853;t:</strong>
+                    @Html.FormatValue(Model.NgayCapNhat, "{0:dd/MM/yyyy}")
+                </div>
+
+                <div class="book-meta">
+                    <strong>Gi&#225; b&#225;n:</strong>
+                    <span class="book-price">
+                        @Html.FormatValue(Model.GiaBan, "{0:#,##0}") VN&#272;
+                    </span>
+                </div>
+
+                <div class="desc-title">
+                    M&#212; T&#7842; S&#193;CH
+                </div>
+
+                <div class="book-description">
+                    @Html.Raw(Model.MoTa)
+                </div>
+
+                <div class="book-action">
+
+                    <a href="@Url.Action("Index", "SachOnline")"
+                       class="btn-custom btn-back">
+                        Quay l&#7841;i trang ch&#7911;
+                    </a>
+
+                    <a href="@Url.Action("ThemGioHang", "GioHang",
+                    new {
+                        ms = Model.MaSach,
+                        url = Request.Url.ToString()
+                    })"
+                       class="btn-custom btn-cart">
+
+                        <span class="glyphicon glyphicon-shopping-cart"></span>
+                        Th&#234;m v&#224;o gi&#7887; h&#224;ng
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

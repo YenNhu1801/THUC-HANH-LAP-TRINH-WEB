@@ -1,0 +1,18 @@
+﻿@model NguyenThiYenNhu.SachOnline.Models.CHUDE
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Sửa chủ đề";
+}
+<h2 class="text-center">SỬA CHỦ ĐỀ</h2>
+<div class="col-md-6 col-md-offset-3">
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(m => m.MaCD)
+        <div class="form-group">
+            <label>Tên chủ đề</label>
+            @Html.TextBoxFor(m => m.TenChuDe, new { @class = "form-control" })
+        </div>
+        <button type="submit" class="btn btn-success">Lưu</button>
+        <a href="@Url.Action("Index","CHUDE")" class="btn btn-default">Hủy</a>
+    }
+</div>

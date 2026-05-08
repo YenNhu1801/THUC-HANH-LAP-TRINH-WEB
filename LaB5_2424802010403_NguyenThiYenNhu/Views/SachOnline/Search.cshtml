@@ -1,0 +1,305 @@
+﻿@using PagedList.Mvc;
+@model PagedList.PagedList<NguyenThiYenNhu.SachOnline.Models.SACH>
+
+@{
+    ViewBag.Title = "TimKiem";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef5ff, #f8fbff);
+        font-family: Arial, sans-serif;
+    }
+
+    .search-container {
+        width: 95%;
+        margin: 40px auto;
+    }
+
+    .search-header {
+        background: #fff;
+        border-radius: 24px;
+        padding: 35px;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .search-title {
+        font-size: 38px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 15px;
+    }
+
+    .search-info {
+        font-size: 18px;
+        color: #444;
+    }
+
+    .keyword-text {
+        color: #1976d2;
+        font-weight: 700;
+    }
+
+    .result-text {
+        color: #e53935;
+        font-weight: 700;
+    }
+
+    .empty-box {
+        background: #fff3cd;
+        color: #856404;
+        padding: 20px;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 17px;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .book-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 18px;
+        margin-bottom: 30px;
+        transition: 0.3s;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        height: 100%;
+    }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+    .book-img-box {
+        height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .imgbook {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: 0.4s;
+    }
+
+        .imgbook:hover {
+            transform: scale(1.05);
+        }
+
+    .book-name {
+        margin-top: 18px;
+        min-height: 60px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+        .book-name a {
+            text-decoration: none;
+            color: #222;
+            transition: 0.3s;
+        }
+
+            .book-name a:hover {
+                color: #1976d2;
+            }
+
+    .book-price {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #e53935;
+    }
+
+    .btn-cart {
+        margin-top: 15px;
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        background: linear-gradient(135deg, #1976d2, #42a5f5);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+        .btn-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(25,118,210,0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+    .pagination-wrapper {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+        .pagination-wrapper a,
+        .pagination-wrapper span {
+            display: inline-block;
+            margin: 4px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #fff;
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+            .pagination-wrapper .active span,
+            .pagination-wrapper a:hover {
+                background: #1976d2;
+                color: white;
+            }
+
+    .page-info {
+        margin-bottom: 15px;
+        font-size: 17px;
+        font-weight: 600;
+        color: #444;
+    }
+
+    @@media(max-width: 768px) {
+
+        .search-title {
+            font-size: 28px;
+        }
+
+        .imgbook {
+            height: 250px;
+        }
+
+        .book-name {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<div class="search-container">
+
+    <div class="search-header">
+
+        <div class="search-title">
+            K&#7870;T QU&#7842; T&#204;M KI&#7870;M
+        </div>
+
+        <div class="search-info">
+
+            T&#7915; kh&#243;a:
+            <span class="keyword-text">
+                @ViewBag.TuKhoa
+            </span>
+
+            — T&#236;m th&#7845;y
+            <span class="result-text">
+                @ViewBag.SoKetQua
+            </span>
+
+            k&#7871;t qu&#7843;
+
+        </div>
+
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-box">
+            Kh&#244;ng t&#236;m th&#7845;y s&#225;ch n&#224;o ph&#249; h&#7907;p!
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var sach in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+
+                    <div class="book-card">
+
+                        <div class="book-img-box">
+
+                            <a href="@Url.Action("ChiTietSach","SachOnline",
+                            new { id = sach.MaSach })">
+
+                                <img src="~/Images/@sach.AnhBia"
+                                     alt="@sach.TenSach"
+                                     class="imgbook" />
+
+                            </a>
+
+                        </div>
+
+                        <div class="book-name">
+
+                            <a href="@Url.Action("ChiTietSach","SachOnline",
+                            new { id = sach.MaSach })">
+
+                                @sach.TenSach
+
+                            </a>
+
+                        </div>
+
+                        <div class="book-price">
+                            @String.Format("{0:0,0}", sach.GiaBan) VN&#272;
+                        </div>
+
+                        <a href="@Url.Action("ThemGioHang","GioHang",
+                        new {
+                            ms = sach.MaSach,
+                            url = Request.Url.ToString()
+                        })"
+                           class="btn-cart">
+
+                            <span class="glyphicon glyphicon-shopping-cart"></span>
+
+                            TH&#202;M V&#192;O GI&#7886; H&#192;NG
+
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="pagination-wrapper">
+
+            <div class="page-info">
+
+                Trang
+                @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                /
+                @Model.PageCount
+
+            </div>
+
+            @Html.PagedListPager(
+            Model,
+            page => Url.Action(
+            "Search",
+            new
+            {
+                data = ViewBag.TuKhoa,
+                page = page
+            }))
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,269 @@
+﻿@model IEnumerable<NguyenThiYenNhu.SachOnline.Models.DONDATHANG>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Quản lý đơn hàng";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #ede9fe;
+    }
+
+    .page-title {
+        font-family: Arial, sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        font-style: normal;
+        color: #1e1b4b;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .title-accent {
+        width: 6px;
+        height: 32px;
+        background: linear-gradient(180deg, #6366f1, #818cf8);
+        border-radius: 99px;
+    }
+
+    .tbl-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+        border: 1px solid #ede9fe;
+        animation: fadeUp 0.4s ease both;
+    }
+
+        .tbl-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+        }
+
+        .tbl-card thead tr {
+            background: linear-gradient(90deg, #f5f3ff, #eef2ff);
+        }
+
+        .tbl-card thead th {
+            padding: 15px 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: #6366f1;
+            font-weight: 700;
+        }
+
+        .tbl-card tbody tr {
+            border-bottom: 1px solid #f5f3ff;
+            transition: 0.18s;
+        }
+
+            .tbl-card tbody tr:hover {
+                background: #faf9ff;
+                transform: scale(1.002);
+            }
+
+        .tbl-card tbody td {
+            padding: 14px 20px;
+            color: #374151;
+        }
+
+    .status-paid {
+        background: #f0fdf4;
+        color: #16a34a;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-unpaid {
+        background: #fff1f2;
+        color: #dc2626;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-approved {
+        background: #eef2ff;
+        color: #6366f1;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff7ed;
+        color: #ea580c;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .btn-action {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-view {
+        background: rgba(59,130,246,0.1);
+        color: #2563eb;
+    }
+
+    .btn-approve {
+        background: rgba(34,197,94,0.12);
+        color: #16a34a;
+    }
+
+    .btn-del {
+        background: rgba(239,68,68,0.1);
+        color: #ef4444;
+    }
+
+    .row-num {
+        width: 32px;
+        height: 32px;
+        background: #f5f3ff;
+        color: #6366f1;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: #94a3b8;
+    }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<!-- HEADER -->
+<div class="page-header">
+    <div class="page-title">
+        <span class="title-accent"></span>
+        🧾 Quản Lý Đơn Hàng
+    </div>
+</div>
+
+<!-- TABLE -->
+<div class="tbl-card">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Ngày giao</th>
+                <th>Thanh toán</th>
+                <th>Tình trạng</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="8">
+                        <div class="empty-state">📭 Chưa có đơn hàng nào</div>
+                    </td>
+                </tr>
+            }
+
+            @{int i = 1;}
+            @foreach (var dh in Model)
+            {
+                <tr>
+                    <td><span class="row-num">@i</span></td>
+
+                    <td>@dh.MaDonHang</td>
+
+                    <td>@(dh.KHACHHANG != null ? dh.KHACHHANG.HoTen : "")</td>
+
+                    <td>@(dh.NgayDat?.ToString("dd/MM/yyyy"))</td>
+
+                    <td>@(dh.NgayGiao?.ToString("dd/MM/yyyy"))</td>
+
+                    <td>
+                        @if (dh.DaThanhToan == true)
+                        {
+                            <span class="status-paid">Đã thanh toán</span>
+                        }
+                        else
+                        {
+                            <span class="status-unpaid">Chưa thanh toán</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (dh.TinhTrangGiaoHang == 2)
+                        {
+                            <span class="status-approved">Đã duyệt</span>
+                        }
+                        else
+                        {
+                            <span class="status-pending">Chờ duyệt</span>
+                        }
+                    </td>
+
+                    <td>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <a href="@Url.Action("ChiTiet","DONHANG", new { id = dh.MaDonHang })"
+                               class="btn-action btn-view">
+                                👁 Chi tiết
+                            </a>
+
+                            @if (dh.TinhTrangGiaoHang != 2)
+                            {
+                                <a href="@Url.Action("DuyetDon","DONHANG", new { id = dh.MaDonHang })"
+                                   class="btn-action btn-approve"
+                                   onclick="return confirm('Duyệt đơn hàng này?')">
+                                    ✔ Duyệt
+                                </a>
+                            }
+
+                            <a href="@Url.Action("Delete","DONHANG", new { id = dh.MaDonHang })"
+                               class="btn-action btn-del"
+                               onclick="return confirm('Xóa đơn hàng này?')">
+                                🗑 Xóa
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                i++;
+            }
+        </tbody>
+    </table>
+</div>

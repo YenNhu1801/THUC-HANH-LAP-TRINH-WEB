@@ -1,0 +1,364 @@
+﻿@using NguyenThiYenNhu.SachOnline.Models
+@model IEnumerable<NguyenThiYenNhu.SachOnline.Models.GioHang>
+
+@{
+    ViewBag.Title = "DonDatHang";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef5ff, #f8fbff);
+        font-family: Arial, sans-serif;
+    }
+
+    .order-container {
+        width: 95%;
+        margin: 40px auto;
+    }
+
+    .section-box {
+        background: #fff;
+        border-radius: 24px;
+        padding: 35px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 36px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 30px;
+    }
+
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 16px;
+    }
+
+        .order-table thead {
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: white;
+        }
+
+        .order-table th {
+            padding: 16px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .order-table td {
+            padding: 14px;
+            border-bottom: 1px solid #edf2f7;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .order-table tbody tr:hover {
+            background: #f7fbff;
+            transition: 0.3s;
+        }
+
+    .book-img {
+        width: 80px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .book-name {
+        text-align: left !important;
+        padding-left: 15px !important;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .price-text {
+        color: #1565c0;
+        font-weight: 700;
+    }
+
+    .money-text {
+        color: #e53935;
+        font-weight: 700;
+    }
+
+    .summary-row {
+        background: #f4f9ff;
+        font-weight: bold;
+        color: #1565c0;
+    }
+
+        .summary-row td {
+            padding: 18px;
+        }
+
+    .btn-back-cart {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 22px;
+        background: #eef3f8;
+        color: #333;
+        text-decoration: none;
+        border-radius: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+        .btn-back-cart:hover {
+            background: #dde7f0;
+            color: #000;
+            text-decoration: none;
+        }
+
+    .info-table {
+        width: 60%;
+        margin: auto;
+    }
+
+        .info-table td {
+            padding: 14px 10px;
+            font-size: 16px;
+        }
+
+    .info-label {
+        font-weight: 700;
+        color: #333;
+        width: 180px;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #1565c0;
+    }
+
+    .date-input {
+        width: 100%;
+        height: 45px;
+        border-radius: 12px;
+        border: 2px solid #dbe7f3;
+        padding: 0 15px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .date-input:focus {
+            border-color: #2196f3;
+            box-shadow: 0 0 10px rgba(33,150,243,0.2);
+        }
+
+    .btn-order {
+        border: none;
+        padding: 14px 28px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #ff9800, #ffb74d);
+        color: white;
+        font-weight: 700;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(255,152,0,0.3);
+        }
+
+    @@media(max-width: 768px) {
+
+        .section-box {
+            padding: 15px;
+        }
+
+        .section-title {
+            font-size: 28px;
+        }
+
+        .info-table {
+            width: 100%;
+        }
+
+        .order-table th,
+        .order-table td {
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        .book-img {
+            width: 60px;
+        }
+    }
+</style>
+
+<div class="order-container">
+
+    <div class="section-box">
+
+        <div class="section-title">
+            TH&#212;NG TIN &#272;&#416;N H&#192;NG
+        </div>
+
+        <table class="order-table">
+
+            <thead>
+                <tr>
+                    <th>M&#227; s&#225;ch</th>
+                    <th>T&#234;n s&#225;ch</th>
+                    <th>&#7842;nh b&#236;a</th>
+                    <th>S&#7889; l&#432;&#7907;ng</th>
+                    <th>&#272;&#417;n gi&#225;</th>
+                    <th>Th&#224;nh ti&#7873;n</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.iMaSach</td>
+
+                        <td class="book-name">
+                            @item.sTenSach
+                        </td>
+
+                        <td>
+                            <img src="~/Images/@item.sAnhBia"
+                                 class="book-img" />
+                        </td>
+
+                        <td>
+                            @item.iSoLuong
+                        </td>
+
+                        <td class="price-text">
+                            @string.Format("{0:#,##0}", item.dDonGia) &#273;
+                        </td>
+
+                        <td class="money-text">
+                            @string.Format("{0:#,##0}", item.dThanhTien) &#273;
+                        </td>
+
+                    </tr>
+                }
+
+                <tr class="summary-row">
+
+                    <td colspan="3" style="text-align:right;">
+                        S&#7889; l&#432;&#7907;ng s&#225;ch:
+                        @ViewBag.TongSoLuong
+                    </td>
+
+                    <td colspan="3" style="text-align:center;">
+                        T&#7893;ng ti&#7873;n:
+                        @string.Format("{0:#,##0}", ViewBag.TongTien) VN&#272;
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div style="text-align:right;">
+            @Html.ActionLink(
+            "TRỞ VỀ GIỎ HÀNG",
+            "GioHang",
+            "GioHang",
+            null,
+            new { @class = "btn-back-cart" })
+        </div>
+
+    </div>
+
+    <div class="section-box">
+
+        <div class="section-title">
+            TH&#212;NG TIN &#272;&#7862;T H&#192;NG
+        </div>
+
+        @{
+            KHACHHANG kh = (KHACHHANG)Session["TaiKhoan"];
+        }
+
+        <table class="info-table">
+
+            @using (Html.BeginForm())
+            {
+                @Html.ValidationSummary(true)
+
+                <tr>
+                    <td class="info-label">
+                        H&#7885; t&#234;n kh&#225;ch h&#224;ng:
+                    </td>
+
+                    <td class="info-value">
+                        @kh.HoTen
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="info-label">
+                        &#272;&#7883;a ch&#7881;:
+                    </td>
+
+                    <td class="info-value">
+                        @kh.DiaChi
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="info-label">
+                        &#272;i&#7879;n tho&#7841;i:
+                    </td>
+
+                    <td class="info-value">
+                        @kh.DienThoai
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="info-label">
+                        Ng&#224;y &#273;&#7863;t:
+                    </td>
+
+                    <td class="info-value">
+                        @DateTime.Now.ToString("dd/MM/yyyy")
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="info-label">
+                        Ng&#224;y giao:
+                    </td>
+
+                    <td>
+                        <input type="date"
+                               name="NgayGiao"
+                               class="date-input"
+                               required />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td></td>
+
+                    <td style="padding-top:20px;">
+
+                        <input type="submit"
+                               value="X&#193;C NH&#7852;N &#272;&#7862;T H&#192;NG"
+                               class="btn-order" />
+
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>

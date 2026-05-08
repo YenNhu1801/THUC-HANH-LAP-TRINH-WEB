@@ -1,0 +1,312 @@
+﻿@using NguyenThiYenNhu.SachOnline.Models
+@model List<GioHang>
+
+@{
+    ViewBag.Title = "GioHang";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef5ff, #f8fbff);
+        font-family: Arial, sans-serif;
+    }
+
+    .cart-container {
+        width: 95%;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .cart-title {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 30px;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 16px;
+    }
+
+        .cart-table thead {
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: white;
+        }
+
+        .cart-table th {
+            padding: 16px 10px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .cart-table td {
+            padding: 15px 10px;
+            text-align: center;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: middle;
+        }
+
+        .cart-table tbody tr:hover {
+            background: #f8fbff;
+            transition: 0.3s;
+        }
+
+    .book-img {
+        width: 90px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .quantity-input {
+        width: 65px;
+        height: 38px;
+        border: 2px solid #dbe7f3;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+        outline: none;
+    }
+
+        .quantity-input:focus {
+            border-color: #2196f3;
+            box-shadow: 0 0 8px rgba(33,150,243,0.2);
+        }
+
+    .btn-update {
+        border: none;
+        background: linear-gradient(135deg, #1976d2, #42a5f5);
+        color: white;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(25,118,210,0.3);
+        }
+
+    .action-link {
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .detail-link {
+        color: #1976d2;
+    }
+
+    .delete-link {
+        color: #e53935;
+    }
+
+    .action-link:hover {
+        opacity: 0.7;
+    }
+
+    .summary-row {
+        background: #f4f9ff;
+        font-weight: bold;
+        color: #1565c0;
+    }
+
+    .summary-text {
+        font-size: 17px;
+        padding: 18px !important;
+    }
+
+    .cart-footer {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .btn-clear {
+        text-decoration: none;
+        background: #ef5350;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-clear:hover {
+            background: #d32f2f;
+            color: white;
+        }
+
+    .btn-order {
+        text-decoration: none;
+        background: linear-gradient(135deg, #1565c0, #42a5f5);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 14px;
+        font-size: 17px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+        .btn-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(25,118,210,0.3);
+            color: white;
+        }
+
+    @@media(max-width: 768px) {
+        .cart-container {
+            width: 100%;
+            padding: 15px;
+        }
+
+        .cart-table {
+            font-size: 13px;
+        }
+
+        .book-img {
+            width: 70px;
+            height: 95px;
+        }
+
+        .cart-footer {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="cart-container">
+
+    <div class="cart-title">
+        TH&#212;NG TIN GI&#7886; H&#192;NG
+    </div>
+
+    <table class="cart-table">
+
+        <thead>
+            <tr>
+                <th>M&#227; s&#225;ch</th>
+                <th>T&#234;n s&#225;ch</th>
+                <th>&#7842;nh b&#236;a</th>
+                <th>S&#7889; l&#432;&#7907;ng</th>
+                <th>&#272;&#417;n gi&#225;</th>
+                <th>Th&#224;nh ti&#7873;n</th>
+                <th>Chi ti&#7871;t</th>
+                <th>X&#243;a</th>
+                <th>C&#7853;p nh&#7853;t</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.iMaSach</td>
+
+                    <td>
+                        <strong>@item.sTenSach</strong>
+                    </td>
+
+                    <td>
+                        <img src="~/Images/@item.sAnhBia"
+                             class="book-img" />
+                    </td>
+
+                    @using (Html.BeginForm("CapNhatGioHang", "GioHang",
+                    new { iMaSach = item.iMaSach }))
+                    {
+                        <td>
+                            <input type="number"
+                                   min="1"
+                                   name="txtSoLuong"
+                                   value="@item.iSoLuong"
+                                   class="quantity-input" />
+                        </td>
+
+                        <td>
+                            @string.Format("{0:#,##0}", item.dDonGia) VN&#272;
+                        </td>
+
+                        <td>
+                            <strong style="color:#e53935;">
+                                @string.Format("{0:#,##0}", item.dThanhTien) VN&#272;
+                            </strong>
+                        </td>
+
+                        <td>
+                            <a href="@Url.Action("ChiTietSach","SachOnline",
+                            new { id = item.iMaSach})"
+                               class="action-link detail-link">
+                                Xem
+                            </a>
+                        </td>
+
+                        <td>
+                            @Html.ActionLink(
+                            "Xóa",
+                            "XoaSPKhoiGioHang",
+                            new { iMaSach = item.iMaSach },
+                            new
+                            {
+                                onclick = "return confirm('Bạn có chắc muốn xóa?')",
+                                @class = "action-link delete-link"
+                            })
+                        </td>
+
+                        <td>
+                            <input type="submit"
+                                   value="Cập nhật"
+                                   class="btn-update" />
+                        </td>
+                    }
+
+                </tr>
+            }
+
+            <tr class="summary-row">
+                <td colspan="4" class="summary-text">
+                    T&#7893;ng s&#7889; l&#432;&#7907;ng:
+                    @string.Format("{0:#,##0}", ViewBag.TongSoLuong)
+                </td>
+
+                <td colspan="5" class="summary-text">
+                    T&#7893;ng ti&#7873;n:
+                    @string.Format("{0:#,##0}", ViewBag.TongTien) VN&#272;
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="cart-footer">
+
+        <a href="@Url.Action("XoaGioHang", "GioHang")"
+           class="btn-clear">
+            X&#211;A GI&#7886; H&#192;NG
+        </a>
+
+        <a href="@Url.Action("DatHang", "GioHang")"
+           class="btn-order">
+            &#272;&#7862;T H&#192;NG
+        </a>
+
+    </div>
+
+</div>

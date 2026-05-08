@@ -1,0 +1,233 @@
+@model NguyenThiYenNhu.SachOnline.Models.KHACHHANG
+@{
+    ViewBag.Title = "Dang ky";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd, #f4f9ff);
+        font-family: Arial, sans-serif;
+    }
+
+    .register-wrapper {
+        width: 520px;
+        margin: 50px auto;
+        background: #fff;
+        border-radius: 22px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        animation: fadeIn 0.5s ease;
+    }
+
+    .register-title {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    .register-alert {
+        text-align: center;
+        color: red;
+        margin-bottom: 18px;
+        font-weight: 500;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #333;
+        }
+
+    .form-control-custom {
+        width: 100%;
+        height: 45px;
+        border-radius: 12px;
+        border: 2px solid #dbe7f3;
+        padding: 0 15px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: #f9fcff;
+        box-sizing: border-box;
+    }
+
+        .form-control-custom:focus {
+            border-color: #2196f3;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(33,150,243,0.2);
+            outline: none;
+        }
+
+    .error-text {
+        color: red;
+        font-size: 13px;
+        margin-top: 4px;
+        display: block;
+    }
+
+    .btn-group-custom {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .btn-register {
+        flex: 1;
+        height: 48px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1976d2, #42a5f5);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25,118,210,0.3);
+        }
+
+    .btn-reset {
+        flex: 1;
+        height: 48px;
+        border: none;
+        border-radius: 12px;
+        background: #eef3f8;
+        color: #444;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-reset:hover {
+            background: #dde7f0;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media(max-width: 576px) {
+        .register-wrapper {
+            width: 95%;
+            padding: 25px;
+        }
+
+        .btn-group-custom {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="register-wrapper">
+
+    <div class="register-title">
+        &#272;&#258;NG K&#221;
+    </div>
+
+    <div class="register-alert">
+        @ViewBag.ThongBao
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+
+        <div class="form-group">
+            <label>H&#7885; t&#234;n</label>
+            <input type="text"
+                   name="HoTen"
+                   value="@Request.Form["HoTen"]"
+                   class="form-control-custom" />
+            <span class="error-text">@ViewData["err1"]</span>
+        </div>
+
+        <div class="form-group">
+            <label>T&#234;n &#273;&#259;ng nh&#7853;p</label>
+            <input type="text"
+                   name="TenDN"
+                   value="@Request.Form["TenDN"]"
+                   class="form-control-custom" />
+            <span class="error-text">@ViewData["err2"]</span>
+        </div>
+
+        <div class="form-group">
+            <label>M&#7853;t kh&#7849;u</label>
+            <input type="password"
+                   name="MatKhau"
+                   class="form-control-custom" />
+            <span class="error-text">@ViewData["err3"]</span>
+        </div>
+
+        <div class="form-group">
+            <label>Nh&#7853;p l&#7841;i m&#7853;t kh&#7849;u</label>
+            <input type="password"
+                   name="MatKhauNL"
+                   class="form-control-custom" />
+            <span class="error-text">@ViewData["err4"]</span>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email"
+                   name="Email"
+                   value="@Request.Form["Email"]"
+                   class="form-control-custom" />
+            <span class="error-text">@ViewData["err5"]</span>
+        </div>
+
+        <div class="form-group">
+            <label>&#272;i&#7879;n tho&#7841;i</label>
+            <input type="text"
+                   name="DienThoai"
+                   value="@Request.Form["DienThoai"]"
+                   class="form-control-custom" />
+            <span class="error-text">@ViewData["err6"]</span>
+        </div>
+
+        <div class="form-group">
+            <label>&#272;&#7883;a ch&#7881;</label>
+            <input type="text"
+                   name="DiaChi"
+                   value="@Request.Form["DiaChi"]"
+                   class="form-control-custom" />
+        </div>
+
+        <div class="form-group">
+            <label>Ng&#224;y sinh</label>
+            <input type="date"
+                   name="NgaySinh"
+                   value="@Request.Form["NgaySinh"]"
+                   class="form-control-custom" />
+        </div>
+
+        <div class="btn-group-custom">
+            <input type="submit"
+                   value="&#272;&#259;ng k&#253;"
+                   class="btn-register" />
+
+            <input type="reset"
+                   value="X&#243;a n&#7897;i dung"
+                   class="btn-reset" />
+        </div>
+    }
+</div>

@@ -1,0 +1,396 @@
+﻿@{
+    ViewBag.Title = "Liên Hệ";
+}
+
+<style>
+    .lienhe-header {
+        background: #2c7be5;
+        color: #fff;
+        text-align: center;
+        padding: 32px 20px 28px;
+    }
+
+        .lienhe-header h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .lienhe-header p {
+            font-size: 14px;
+            opacity: 0.88;
+            margin: 0;
+        }
+
+    .lienhe-container {
+        max-width: 900px;
+        margin: 32px auto;
+        padding: 0 16px 40px;
+    }
+
+    .lienhe-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 24px;
+    }
+
+    .lienhe-info-card,
+    .lienhe-form-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 22px 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .lienhe-card-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1a202c;
+        border-bottom: 2.5px solid #2c7be5;
+        display: inline-block;
+        padding-bottom: 6px;
+        margin-bottom: 18px;
+    }
+
+    .lienhe-info-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .lienhe-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #ebf2fd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        .lienhe-icon i {
+            color: #2c7be5;
+            font-size: 15px;
+        }
+
+    .lienhe-info-label {
+        font-size: 11px;
+        color: #718096;
+        margin-bottom: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .lienhe-info-value {
+        font-size: 13.5px;
+        color: #2d3748;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .lienhe-social {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+        .lienhe-social a {
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.15s;
+        }
+
+            .lienhe-social a:hover {
+                opacity: 0.85;
+            }
+
+        .lienhe-social .fb {
+            background: #1877f2;
+        }
+
+        .lienhe-social .zalo {
+            background: #0180c6;
+        }
+
+        .lienhe-social .yt {
+            background: #ff0000;
+        }
+
+    .lienhe-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .lienhe-form-group {
+        margin-bottom: 13px;
+    }
+
+        .lienhe-form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+            .lienhe-form-group label span {
+                color: #e53e3e;
+                margin-left: 2px;
+            }
+
+        .lienhe-form-group input,
+        .lienhe-form-group select,
+        .lienhe-form-group textarea {
+            width: 100%;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 13.5px;
+            color: #2d3748;
+            background: #fff;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            font-family: inherit;
+        }
+
+            .lienhe-form-group input:focus,
+            .lienhe-form-group select:focus,
+            .lienhe-form-group textarea:focus {
+                outline: none;
+                border-color: #2c7be5;
+                box-shadow: 0 0 0 3px rgba(44,123,229,0.12);
+            }
+
+        .lienhe-form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+    .lienhe-submit-btn {
+        background: #2c7be5;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 0;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 4px;
+        transition: background 0.15s;
+    }
+
+        .lienhe-submit-btn:hover {
+            background: #1a5fb5;
+        }
+
+    .lienhe-alert-success {
+        display: none;
+        background: #f0fff4;
+        border: 1px solid #9ae6b4;
+        border-radius: 6px;
+        padding: 11px 16px;
+        font-size: 13px;
+        color: #276749;
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    .lienhe-map-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        margin-top: 24px;
+    }
+
+    .lienhe-map-header {
+        padding: 13px 20px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .lienhe-map-frame {
+        width: 100%;
+        height: 220px;
+        border: none;
+        display: block;
+    }
+</style>
+
+<div class="lienhe-header">
+    <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+    <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn — hãy để lại tin nhắn hoặc liên hệ trực tiếp!</p>
+</div>
+
+<div class="lienhe-container">
+    <div class="lienhe-grid">
+        <div class="lienhe-info-card">
+            <div class="lienhe-card-title">Thông tin liên hệ</div>
+
+            <div class="lienhe-info-item">
+                <div class="lienhe-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <div class="lienhe-info-label">Địa chỉ</div>
+                    <div class="lienhe-info-value">
+                        06 Trần Văn Ơn<br />TP. Hồ Chí Minh
+                    </div>
+                </div>
+            </div>
+
+            <div class="lienhe-info-item">
+                <div class="lienhe-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <div class="lienhe-info-label">Điện thoại</div>
+                    <div class="lienhe-info-value">
+                        08234xxxx812<br />08234xxxx812 (Zalo)
+                    </div>
+                </div>
+            </div>
+
+            <div class="lienhe-info-item">
+                <div class="lienhe-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                    <div class="lienhe-info-label">Email</div>
+                    <div class="lienhe-info-value">
+                        2424802010403@student.tdmu.edu.vn<br />
+                        kinhdoanh@sachonline.vn
+                    </div>
+                </div>
+            </div>
+
+            <div class="lienhe-info-item">
+                <div class="lienhe-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <div class="lienhe-info-label">Giờ làm việc</div>
+          
+                        Thứ 2 – Thứ 7: 6:00 – 21:00<br />
+                        Chủ nhật: 6:00 – 18:00
+                    </div>
+                </div>
+                <div class="lienhe-social">
+                    <a href="https://www.facebook.com/dhtdm2009"
+                       target="_blank" class="fb">
+                        Facebook
+                    </a>
+
+                    <a href="https://zalo.me/"
+                       target="_blank" class="zalo">
+                        Zalo
+                    </a>
+
+                    <a href="https://www.youtube.com/channel/UCBtKDWV4vp7QPl8474svFWw"
+                       target="_blank" class="yt">
+                        YouTube
+                    </a>
+                </div>
+        </div>
+        <div class="lienhe-form-card">
+            <div class="lienhe-card-title">Gửi tin nhắn cho chúng tôi</div>
+
+            <div class="lienhe-form-row">
+                <div class="lienhe-form-group">
+                    <label>Họ và tên <span>*</span></label>
+                    <input type="text" id="lh-name" placeholder="Nguyễn Văn A" />
+                </div>
+                <div class="lienhe-form-group">
+                    <label>Số điện thoại <span>*</span></label>
+                    <input type="tel" id="lh-phone" placeholder="08234xxxx812" />
+                </div>
+            </div>
+
+            <div class="lienhe-form-group">
+                <label>Email</label>
+                <input type="email" id="lh-email" placeholder="email@example.com" />
+            </div>
+
+            <div class="lienhe-form-group">
+                <label>Chủ đề <span>*</span></label>
+                <select id="lh-topic">
+                    <option value="">-- Chọn chủ đề --</option>
+                    <option>Tư vấn mua sách</option>
+                    <option>Tra cứu đơn hàng</option>
+                    <option>Đổi / Trả hàng</option>
+                    <option>Hợp tác kinh doanh</option>
+                    <option>Khác</option>
+                </select>
+            </div>
+
+            <div class="lienhe-form-group">
+                <label>Nội dung <span>*</span></label>
+                <textarea id="lh-msg" placeholder="Nhập nội dung cần tư vấn hoặc hỗ trợ..."></textarea>
+            </div>
+
+            <button class="lienhe-submit-btn" onclick="lienHeSubmit()">
+                <i class="glyphicon glyphicon-send"></i> Gửi tin nhắn
+            </button>
+
+            <div class="lienhe-alert-success" id="lh-success">
+                ✅ Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24 giờ.
+            </div>
+        </div>
+
+    </div>
+    <div class="lienhe-map-card">
+        <div class="lienhe-map-header">
+            <i class="glyphicon glyphicon-map-marker" style="color:#2c7be5; margin-right:6px;"></i>
+            Bản đồ — 06 Trần Văn Ơn, Phú Lợi, Thành phố Hồ Chí Minh
+        </div>
+        <iframe class="lienhe-map-frame"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.1234!2d106.6544!3d11.0036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d0b1e1e1e1e1%3A0x1234567890abcdef!2zNiBUcuG6p24gVsSDbiBPbiwgUGjDuiBM4bujaSwgVGjhu6cgROG6p3UgTcG-4buNdCwgQsOsbmggRMawxqFuZw!5e0!3m2!1svi!2svn!4v1"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+
+<script>
+    function lienHeSubmit() {
+        var name = document.getElementById('lh-name').value.trim();
+        var phone = document.getElementById('lh-phone').value.trim();
+        var topic = document.getElementById('lh-topic').value;
+        var msg = document.getElementById('lh-msg').value.trim();
+
+        if (!name || !phone || !topic || !msg) {
+            alert('Vui lòng điền đầy đủ các trường bắt buộc (*)');
+            return;
+        }
+
+        // TODO: Nếu muốn lưu DB, gọi AJAX đến Controller:
+        // $.ajax({
+        //     url: '@Url.Action("GuiLienHe", "Home")',
+        //     method: 'POST',
+        //     data: { hoTen: name, soDT: phone, chuDe: topic, noiDung: msg },
+        //     success: function() { ... }
+        // });
+
+        document.getElementById('lh-success').style.display = 'block';
+        document.getElementById('lh-name').value = '';
+        document.getElementById('lh-phone').value = '';
+        document.getElementById('lh-email').value = '';
+        document.getElementById('lh-topic').value = '';
+        document.getElementById('lh-msg').value = '';
+    }
+</script>

@@ -1,0 +1,65 @@
+﻿@model NguyenThiYenNhu.SachOnline.Models.SACH
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Sửa sách";
+}
+<h2 class="text-center">SỬA SÁCH</h2>
+<div class="col-md-6 col-md-offset-3">
+    @using (Html.BeginForm("Edit", "SACH", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.HiddenFor(m => m.MaSach)
+        <div class="form-group">
+            <label>Tên sách</label>
+            @Html.TextBoxFor(m => m.TenSach, new { @class = "form-control" })
+        </div>
+        <div class="form-group">
+            <label>Mô tả</label>
+            @* Thêm id="MoTa" để CKEditor nhận diện *@
+            @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control", rows = 3, id = "MoTa" })
+        </div>
+        <div class="form-group">
+            <label>Giá bán</label>
+            @Html.TextBoxFor(m => m.GiaBan, new { @class = "form-control" })
+        </div>
+        <div class="form-group">
+            <label>Số lượng bán</label>
+            @Html.TextBoxFor(m => m.SoLuongBan, new { @class = "form-control" })
+        </div>
+        <div class="form-group">
+            <label>Chủ đề</label>
+            @Html.DropDownList("MaCD", null, "-- Chọn chủ đề --", new { @class = "form-control" })
+        </div>
+        <div class="form-group">
+            <label>Nhà xuất bản</label>
+            @Html.DropDownList("MaNXB", null, "-- Chọn NXB --", new { @class = "form-control" })
+        </div>
+        <div class="form-group">
+            <label>Ảnh bìa hiện tại</label><br />
+            <img src="~/Images/@Model.AnhBia" style="width:80px;height:100px;object-fit:cover;" />
+        </div>
+        <div class="form-group">
+            <label>Ảnh bìa mới (nếu muốn thay)</label>
+            <input type="file" name="fileAnhBia" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-success">Lưu</button>
+        <a href="@Url.Action("Index","SACH")" class="btn btn-default">Hủy</a>
+    }
+</div>
+
+@* ===== THÊM PHẦN NÀY VÀO CUỐI FILE ===== *@
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace('MoTa', {
+        language: 'vi',
+        height: 250,
+        toolbar: [
+            { name: 'basicstyles', items: ['Bold', 'Normal', 'Underline'] },
+            { name: 'paragraph',   items: ['NumberedList', 'BulletedList', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight'] },
+            { name: 'links',       items: ['Link', 'Unlink'] },
+            { name: 'styles',      items: ['Format', 'Font', 'FontSize'] },
+            { name: 'colors',      items: ['TextColor', 'BGColor'] },
+            { name: 'tools',       items: ['Maximize'] },
+            { name: 'document',    items: ['Source'] }
+        ]
+    });
+</script>

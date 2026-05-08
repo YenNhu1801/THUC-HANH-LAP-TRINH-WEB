@@ -1,0 +1,484 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* ===== GLOBAL FONT ===== */
+        * {
+            /* ===== FONT CHUẨN ===== */
+            /* Nội dung mặc định */
+            body {
+                font-family: 'Times New Roman', Times, serif;
+            }
+            /* TIÊU ĐỀ (toàn bộ admin) */
+            .page-title,
+            h1, h2, h3, h4, h5,
+            .sidebar-logo,
+            .nav-section-label {
+                font-family: Arial, sans-serif !important;
+                font-weight: 700;
+            }
+            /* TABLE HEADER cũng là tiêu đề */
+            table thead th {
+                font-family: Arial, sans-serif !important;
+                font-weight: 700;
+            }
+
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+        }
+
+        /* ===== SNOWFALL ===== */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #0d0d1a;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.22);
+            z-index: 1000;
+        }
+
+            .sidebar::before {
+                content: '';
+                position: absolute;
+                top: -60px;
+                right: -60px;
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%);
+                pointer-events: none;
+            }
+
+            .sidebar::after {
+                content: '';
+                position: absolute;
+                bottom: -60px;
+                left: -40px;
+                width: 180px;
+                height: 180px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(79,70,229,0.18) 0%, transparent 70%);
+                pointer-events: none;
+            }
+
+        /* LOGO */
+        .sidebar-logo {
+            padding: 26px 22px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(99,102,241,0.45);
+        }
+
+        .logo-text {
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+            font-style: normal;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+
+            .logo-text span {
+                display: block;
+                font-size: 9.5px;
+                font-style: normal;
+                letter-spacing: 2.5px;
+                color: rgba(255,255,255,0.3);
+                font-weight: 400;
+                margin-top: 3px;
+                text-transform: uppercase;
+            }
+
+        /* NAV */
+        .sidebar-nav {
+            flex: 1;
+            padding: 14px 0;
+            overflow-y: auto;
+        }
+
+            .sidebar-nav::-webkit-scrollbar {
+                width: 0;
+            }
+
+        .nav-section-label {
+            font-size: 9px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.22);
+            padding: 14px 24px 5px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 18px;
+            margin: 2px 10px;
+            border-radius: 10px;
+            color: rgba(255,255,255,0.48);
+            text-decoration: none;
+            font-size: 14.5px;
+            transition: all 0.22s;
+            position: relative;
+        }
+
+        .nav-icon {
+            width: 33px;
+            height: 33px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.05);
+            transition: all 0.22s;
+        }
+
+        .sidebar-nav a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.07);
+            transform: translateX(5px);
+        }
+
+            .sidebar-nav a:hover .nav-icon {
+                background: rgba(99,102,241,0.22);
+            }
+
+        .sidebar-nav a.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(99,102,241,0.28), rgba(99,102,241,0.04));
+        }
+
+            .sidebar-nav a.active::before {
+                content: '';
+                position: absolute;
+                left: -10px;
+                top: 7px;
+                bottom: 7px;
+                width: 3px;
+                background: linear-gradient(180deg, #818cf8, #6366f1);
+                border-radius: 0 3px 3px 0;
+            }
+
+            .sidebar-nav a.active .nav-icon {
+                background: rgba(99,102,241,0.38);
+                box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+            }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 8px 18px;
+        }
+
+        /* FOOTER */
+        .sidebar-footer {
+            padding: 14px 18px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+            .sidebar-footer .version {
+                font-size: 10.5px;
+                color: rgba(255,255,255,0.18);
+                text-align: center;
+                letter-spacing: 1px;
+            }
+
+        /* ===== MAIN ===== */
+        .main {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: #fff;
+            padding: 14px 26px;
+            margin: 16px 16px 0;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-dot {
+            width: 9px;
+            height: 9px;
+            background: #6366f1;
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(99,102,241,0.5);
+        }
+
+        .topbar-left h5 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            font-style: normal;
+            color: #1e1b4b;
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: #fff !important;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.22s;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.35);
+        }
+
+            .btn-create:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(99,102,241,0.45);
+            }
+
+        /* CONTENT */
+        .content {
+            padding: 20px 16px;
+        }
+
+        /* CARD */
+        .card {
+            border: none;
+            border-radius: 16px;
+            background: white;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+            .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 28px rgba(0,0,0,0.09);
+            }
+
+        /* TABLE */
+        .table {
+            font-size: 15px;
+        }
+
+            .table thead {
+                background: #f8fafc;
+                font-weight: 700;
+                font-style: normal;
+            }
+
+            .table tbody tr {
+                transition: 0.2s;
+            }
+
+                .table tbody tr:hover {
+                    background: #f1f5f9;
+                }
+
+        /* PROGRESS */
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+        }
+
+        /* BUTTON */
+        .btn {
+            border-radius: 10px;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+            .btn:hover {
+                transform: scale(1.04);
+            }
+    </style>
+</head>
+
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+<body>
+
+    <!-- SNOWFALL -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">🛡️</div>
+            <div class="logo-text">
+                ADMIN
+                <span>Dashboard</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Tổng quan</div>
+            <a href="@Url.Action("Index","Home")" class="active">
+                <div class="nav-icon">🏠</div>
+                Bảng điều khiển
+            </a>
+
+            <div class="sidebar-divider"></div>
+            <div class="nav-section-label">Quản lý</div>
+
+            <a href="@Url.Action("Index","SACH")">
+                <div class="nav-icon">📚</div>
+                Quản lý sách
+            </a>
+            <a href="@Url.Action("Index","CHUDE")">
+                <div class="nav-icon">📂</div>
+                Chủ đề
+            </a>
+            <a href="@Url.Action("Index","NHAXUATBAN")">
+                <div class="nav-icon">🏢</div>
+                Nhà xuất bản
+            </a>
+            <a href="@Url.Action("Index","KHACHHANG")">
+                <div class="nav-icon">👤</div>
+                Khách hàng
+            </a>
+            <a href="@Url.Action("Index","DONHANG")">
+                <div class="nav-icon">🧾</div>
+                Đơn hàng
+            </a>
+
+            <div class="sidebar-divider"></div>
+            <div class="nav-section-label">Thống kê</div>
+
+            <a href="@Url.Action("Index","DOANHTHU")">
+                <div class="nav-icon">💰</div>
+                Doanh thu
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="version">❄ v1.0.0 · Admin Panel</div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="content" style="padding-top: 24px;">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SNOWFALL -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const symbols = ['❄', '❅', '❆', '·', '•', '✦'];
+            const flakes = [];
+
+            for (let i = 0; i < 130; i++) {
+                flakes.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    r: Math.random() * 16 + 5,
+                    speed: Math.random() * 1.1 + 0.3,
+                    wind: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.5 + 0.15,
+                    wobble: Math.random() * Math.PI * 2,
+                    wobbleSpeed: Math.random() * 0.02 + 0.005,
+                    symbol: symbols[Math.floor(Math.random() * symbols.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.02,
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const f of flakes) {
+                    ctx.save();
+                    ctx.globalAlpha = f.opacity;
+                    ctx.fillStyle = '#c7dcf7';
+                    ctx.font = f.r + 'px serif';
+                    ctx.translate(f.x, f.y);
+                    ctx.rotate(f.rotation);
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(f.symbol, 0, 0);
+                    ctx.restore();
+
+                    f.wobble += f.wobbleSpeed;
+                    f.x += f.wind + Math.sin(f.wobble) * 0.5;
+                    f.y += f.speed;
+                    f.rotation += f.rotSpeed;
+
+                    if (f.y > canvas.height + 20) { f.y = -20; f.x = Math.random() * canvas.width; }
+                    if (f.x > canvas.width + 20) f.x = -20;
+                    if (f.x < -20) f.x = canvas.width + 20;
+                }
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+        })();
+    </script>
+
+</body>
+</html>

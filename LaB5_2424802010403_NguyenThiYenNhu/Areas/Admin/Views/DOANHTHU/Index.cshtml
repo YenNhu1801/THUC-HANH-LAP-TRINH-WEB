@@ -1,0 +1,219 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Quản lý doanh thu";
+}
+
+<style>
+    .page-header {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #ede9fe;
+    }
+
+    .page-title {
+        font-family: Arial, sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        font-style: normal;
+        color: #1e1b4b;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .title-accent {
+        width: 6px;
+        height: 32px;
+        background: linear-gradient(180deg, #6366f1, #818cf8);
+        border-radius: 99px;
+    }
+
+    /* CARD GRID */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(99,102,241,0.08);
+        border: 1px solid #ede9fe;
+        transition: 0.25s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(99,102,241,0.15);
+        }
+
+    .stat-title {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #94a3b8;
+        margin-bottom: 8px;
+        font-weight: 700;
+    }
+
+    .stat-value {
+        font-size: 22px;
+        font-weight: 800;
+        color: #1e1b4b;
+    }
+
+    .stat-green {
+        color: #16a34a;
+    }
+
+    .stat-blue {
+        color: #2563eb;
+    }
+
+    .stat-orange {
+        color: #ea580c;
+    }
+
+    .stat-red {
+        color: #ef4444;
+    }
+
+    /* TABLE */
+    .tbl-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+        border: 1px solid #ede9fe;
+        animation: fadeUp 0.4s ease both;
+    }
+
+        .tbl-card table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tbl-card thead {
+            background: linear-gradient(90deg, #f5f3ff, #eef2ff);
+        }
+
+        .tbl-card th {
+            padding: 14px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6366f1;
+        }
+
+        .tbl-card td {
+            padding: 14px;
+        }
+
+        .tbl-card tbody tr:hover {
+            background: #faf9ff;
+        }
+
+    .price-tag {
+        background: #f0fdf4;
+        color: #16a34a;
+        padding: 4px 10px;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px;
+        color: #94a3b8;
+    }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<!-- HEADER -->
+<div class="page-header">
+    <div class="page-title">
+        <span class="title-accent"></span>
+        💰 Quản Lý Doanh Thu
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-title">Tổng doanh thu</div>
+        <div class="stat-value stat-green">
+            @String.Format("{0:0,0}", ViewBag.TongDoanhThu) VNĐ
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-title">Đơn hàng</div>
+        <div class="stat-value stat-blue">
+            @ViewBag.TongDonHang
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-title">Khách hàng</div>
+        <div class="stat-value stat-orange">
+            @ViewBag.TongKhachHang
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-title">Số sách</div>
+        <div class="stat-value stat-red">
+            @ViewBag.TongSach
+        </div>
+    </div>
+</div>
+
+<!-- TABLE -->
+<div class="tbl-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Tháng</th>
+                <th>Doanh thu</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (ViewBag.DoanhThuThang == null)
+            {
+                <tr>
+                    <td colspan="2">
+                        <div class="empty-state">📭 Chưa có dữ liệu</div>
+                    </td>
+                </tr>
+            }
+
+            @foreach (var item in ViewBag.DoanhThuThang)
+            {
+                <tr>
+                    <td>Tháng @item.Key</td>
+                    <td>
+                        <span class="price-tag">
+                            @String.Format("{0:0,0}", item.Value) VNĐ
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

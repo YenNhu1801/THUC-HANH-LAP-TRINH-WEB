@@ -1,0 +1,291 @@
+﻿@using NguyenThiYenNhu.SachOnline.Models
+@using PagedList.Mvc;
+
+@model PagedList.PagedList<SACH>
+
+@{
+    ViewBag.Title = "Sách Theo NXB";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef5ff, #f8fbff);
+        font-family: Arial, sans-serif;
+    }
+
+    .publisher-wrapper {
+        width: 95%;
+        margin: 40px auto;
+    }
+
+    .publisher-header {
+        background: #fff;
+        border-radius: 24px;
+        padding: 35px;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .publisher-title {
+        font-size: 40px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 10px;
+    }
+
+    .publisher-subtitle {
+        color: #666;
+        font-size: 17px;
+    }
+
+    .book-card {
+        background: #fff;
+        border-radius: 22px;
+        padding: 18px;
+        margin-bottom: 30px;
+        transition: 0.3s;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        height: 100%;
+    }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+    .book-img-box {
+        height: 340px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .imgbook {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: 0.4s;
+    }
+
+        .imgbook:hover {
+            transform: scale(1.05);
+        }
+
+    .book-name {
+        margin-top: 18px;
+        min-height: 60px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+        .book-name a {
+            text-decoration: none;
+            color: #222;
+            transition: 0.3s;
+        }
+
+            .book-name a:hover {
+                color: #1976d2;
+            }
+
+    .book-price {
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #e53935;
+    }
+
+    .btn-cart {
+        margin-top: 18px;
+        width: 100%;
+        border: none;
+        border-radius: 14px;
+        padding: 13px;
+        background: linear-gradient(135deg, #1976d2, #42a5f5);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+        .btn-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(25,118,210,0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+    .empty-box {
+        background: #fff3cd;
+        color: #856404;
+        padding: 20px;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .pagination-wrapper {
+        text-align: center;
+        margin-top: 35px;
+    }
+
+        .pagination-wrapper a,
+        .pagination-wrapper span {
+            display: inline-block;
+            margin: 4px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #fff;
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+            .pagination-wrapper .active span,
+            .pagination-wrapper a:hover {
+                background: #1976d2;
+                color: white;
+            }
+
+    .page-info {
+        margin-bottom: 15px;
+        font-size: 17px;
+        font-weight: 600;
+        color: #444;
+    }
+
+    @@media(max-width: 768px) {
+
+        .publisher-title {
+            font-size: 30px;
+        }
+
+        .book-img-box {
+            height: 250px;
+        }
+
+        .book-name {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<div class="publisher-wrapper">
+
+    <div class="publisher-header">
+
+        <div class="publisher-title">
+            SÁCH THEO NXB
+        </div>
+
+        <div class="publisher-subtitle">
+            Danh sách sách theo nhà xuất bản bạn lựa chọn
+        </div>
+
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+
+            @foreach (var sach in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+
+                    <div class="book-card">
+
+                        <div class="book-img-box">
+
+                            <a href="@Url.Action("ChiTietSach",
+                            "SachOnline",
+                            new { id = sach.MaSach })">
+
+                                <img src="~/Images/@sach.AnhBia"
+                                     alt="@sach.TenSach"
+                                     class="imgbook" />
+
+                            </a>
+
+                        </div>
+
+                        <div class="book-name">
+
+                            <a href="@Url.Action("ChiTietSach",
+                            "SachOnline",
+                            new { id = sach.MaSach })">
+
+                                @sach.TenSach
+
+                            </a>
+
+                        </div>
+
+                        <div class="book-price">
+                            @String.Format("{0:0,0}", sach.GiaBan) VNĐ
+                        </div>
+
+                        <a href="@Url.Action("ThemGioHang",
+                        "GioHang",
+                        new {
+                            ms = sach.MaSach,
+                            url = Request.Url.ToString()
+                        })"
+                           class="btn-cart">
+
+                            <span class="glyphicon glyphicon-shopping-cart"></span>
+
+                            THÊM VÀO GIỎ HÀNG
+
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="empty-box">
+            Hiện chưa có sách nào thuộc nhà xuất bản này.
+        </div>
+    }
+
+    <div class="pagination-wrapper">
+
+        <div class="page-info">
+
+            Trang
+            @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+            /
+            @Model.PageCount
+
+        </div>
+
+        @Html.PagedListPager(
+        Model,
+        page => Url.Action(
+        "SachTheoNXB",
+        new
+        {
+            id = ViewBag.MaNXB,
+            page = page
+        }))
+
+    </div>
+
+</div>
+
+@section SachBanNhieu{
+    @Html.Action("SachBanNhieuPartial", "SachOnline")
+}

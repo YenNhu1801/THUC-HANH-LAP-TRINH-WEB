@@ -1,0 +1,172 @@
+﻿@model IEnumerable<NguyenThiYenNhu.SachOnline.Models.CHITIETDATHANG>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "ChiTietDonHang";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef5ff, #f8fbff);
+        font-family: Arial, sans-serif;
+    }
+
+    .order-container {
+        width: 95%;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 24px;
+        padding: 35px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .order-title {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 35px;
+    }
+
+    .order-id {
+        color: #e53935;
+    }
+
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 18px;
+    }
+
+        .table-custom thead {
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: white;
+        }
+
+        .table-custom th {
+            padding: 16px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .table-custom td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 15px;
+            vertical-align: middle;
+        }
+
+        .table-custom tbody tr:hover {
+            background: #f7fbff;
+            transition: 0.3s;
+        }
+
+    .book-name {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .price-text {
+        color: #1565c0;
+        font-weight: 700;
+    }
+
+    .total-text {
+        color: #e53935;
+        font-weight: 700;
+    }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 13px 24px;
+        background: #eef3f8;
+        color: #333;
+        text-decoration: none;
+        border-radius: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+        .btn-back:hover {
+            background: #dde7f0;
+            color: #000;
+            text-decoration: none;
+        }
+
+    @@media(max-width: 768px) {
+
+        .order-container {
+            width: 100%;
+            padding: 15px;
+        }
+
+        .order-title {
+            font-size: 28px;
+        }
+
+        .table-custom th,
+        .table-custom td {
+            font-size: 13px;
+            padding: 10px;
+        }
+    }
+</style>
+
+<div class="order-container">
+
+    <div class="order-title">
+        CHI TI&#7870;T &#272;&#416;N H&#192;NG
+        <span class="order-id">
+            #@ViewBag.MaDonHang
+        </span>
+    </div>
+
+    <table class="table-custom">
+
+        <thead>
+            <tr>
+                <th>T&#234;n s&#225;ch</th>
+                <th>S&#7889; l&#432;&#7907;ng</th>
+                <th>&#272;&#417;n gi&#225;</th>
+                <th>Th&#224;nh ti&#7873;n</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var ct in Model)
+            {
+                <tr>
+
+                    <td class="book-name">
+                        @(ct.SACH != null ? ct.SACH.TenSach : "")
+                    </td>
+
+                    <td>
+                        @ct.SoLuong
+                    </td>
+
+                    <td class="price-text">
+                        @String.Format("{0:0,0}", ct.DonGia) VN&#272;
+                    </td>
+
+                    <td class="total-text">
+                        @String.Format("{0:0,0}", ct.SoLuong * ct.DonGia) VN&#272;
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+    <a href="@Url.Action("Index","DONHANG")"
+       class="btn-back">
+        &#8592; Quay l&#7841;i
+    </a>
+
+</div>

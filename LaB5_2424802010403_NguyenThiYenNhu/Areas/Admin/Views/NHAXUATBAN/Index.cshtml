@@ -1,0 +1,223 @@
+﻿@model IEnumerable<NguyenThiYenNhu.SachOnline.Models.NHAXUATBAN>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Quản lý nhà xuất bản";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #ede9fe;
+    }
+
+    .page-title {
+        font-family: Arial, sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        font-style: normal;
+        color: #1e1b4b;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .page-title .title-accent {
+        width: 6px;
+        height: 32px;
+        background: linear-gradient(180deg, #6366f1, #818cf8);
+        border-radius: 99px;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #6366f1, #818cf8);
+        color: #fff !important;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: 0.2s;
+        box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+    }
+
+    .tbl-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+        border: 1px solid #ede9fe;
+        animation: fadeUp 0.4s ease both;
+    }
+
+    .tbl-card table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+    }
+
+    .tbl-card thead tr {
+        background: linear-gradient(90deg, #f5f3ff, #eef2ff);
+    }
+
+    .tbl-card thead th {
+        padding: 15px 20px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        color: #6366f1;
+        font-weight: 700;
+    }
+
+    .tbl-card tbody tr {
+        border-bottom: 1px solid #f5f3ff;
+        transition: 0.18s;
+    }
+
+    .tbl-card tbody tr:hover {
+        background: #faf9ff;
+        transform: scale(1.002);
+    }
+
+    .tbl-card tbody td {
+        padding: 14px 20px;
+        color: #374151;
+    }
+
+    .nxb-badge {
+        background: #fff7ed;
+        color: #ea580c;
+        padding: 4px 11px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .btn-edit {
+        padding: 7px 15px;
+        border-radius: 10px;
+        background: rgba(217,119,6,0.1);
+        color: #d97706;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .btn-del {
+        padding: 7px 15px;
+        border-radius: 10px;
+        background: rgba(239,68,68,0.08);
+        color: #ef4444;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .row-num {
+        width: 32px;
+        height: 32px;
+        background: #f5f3ff;
+        color: #6366f1;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: #94a3b8;
+    }
+
+    @@keyframes fadeUp {
+        from { opacity:0; transform:translateY(16px); }
+        to { opacity:1; transform:translateY(0); }
+    }
+</style>
+
+<!-- HEADER -->
+<div class="page-header">
+    <div class="page-title">
+        <span class="title-accent"></span>
+        🏢 Quản Lý Nhà Xuất Bản
+    </div>
+
+    <a href="@Url.Action("Create","NHAXUATBAN")" class="btn-add">
+        ＋ Thêm NXB
+    </a>
+</div>
+
+<!-- TABLE -->
+<div class="tbl-card">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Mã NXB</th>
+                <th>Tên NXB</th>
+                <th>Địa chỉ</th>
+                <th>Điện thoại</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">📭 Chưa có nhà xuất bản nào</div>
+                    </td>
+                </tr>
+            }
+
+            @{int i = 1;}
+            @foreach (var nxb in Model)
+            {
+                <tr>
+                    <td><span class="row-num">@i</span></td>
+
+                    <td>@nxb.MaNXB</td>
+
+                    <td><strong style="color:#1e1b4b">@nxb.TenNXB</strong></td>
+
+                    <td>@nxb.DiaChi</td>
+
+                    <td>
+                        <span class="nxb-badge">
+                            📞 @nxb.DienThoai
+                        </span>
+                    </td>
+
+                    <td>
+                        <div style="display:flex;gap:8px;">
+                            <a href="@Url.Action("Edit","NHAXUATBAN", new { id = nxb.MaNXB })" class="btn-edit">
+                                ✏️ Sửa
+                            </a>
+
+                            <a href="@Url.Action("Delete","NHAXUATBAN", new { id = nxb.MaNXB })"
+                               class="btn-del"
+                               onclick="return confirm('Xóa NXB này?')">
+                                🗑 Xóa
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                i++;
+            }
+        </tbody>
+    </table>
+</div>

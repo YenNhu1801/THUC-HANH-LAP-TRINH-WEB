@@ -1,0 +1,194 @@
+﻿@model NguyenThiYenNhu.SachOnline.Models.KHACHHANG
+@{
+    ViewBag.Title = "Dang nhap";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd, #f4f9ff);
+        font-family: Arial, sans-serif;
+    }
+
+    .login-wrapper {
+        width: 480px;
+        margin: 70px auto;
+        background: #fff;
+        border-radius: 22px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        animation: fadeIn 0.5s ease;
+    }
+
+    .login-title {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    .login-alert {
+        text-align: center;
+        color: red;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+    .form-control-custom {
+        width: 100%;
+        height: 48px;
+        border-radius: 12px;
+        border: 2px solid #dbe7f3;
+        padding: 0 15px;
+        font-size: 15px;
+        transition: 0.3s;
+        background: #f9fcff;
+        box-sizing: border-box;
+    }
+
+        .form-control-custom:focus {
+            border-color: #2196f3;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(33,150,243,0.2);
+            outline: none;
+        }
+
+    .error-text {
+        color: red;
+        font-size: 13px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .btn-login {
+        width: 100%;
+        height: 50px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1976d2, #42a5f5);
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25,118,210,0.3);
+        }
+
+    .register-link {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+        .register-link a {
+            text-decoration: none;
+            color: #1976d2;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+            .register-link a:hover {
+                color: #0d47a1;
+            }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media(max-width: 576px) {
+        .login-wrapper {
+            width: 95%;
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+
+    <div class="login-title">
+        &#272;&#258;NG NH&#7852;P
+    </div>
+
+    @if (ViewBag.ThongBao != null)
+    {
+        <div class="login-alert">
+            @ViewBag.ThongBao
+        </div>
+    }
+
+    @using (Html.BeginForm("DangNhap", "User",
+    new { url = ViewBag.Url }, FormMethod.Post))
+    {
+        @Html.ValidationSummary(true)
+
+        <div class="form-group">
+            <label>
+                T&#234;n &#273;&#259;ng nh&#7853;p
+            </label>
+
+            @Html.TextBox("TenDN", null,
+            new
+            {
+                @class = "form-control-custom",
+                @placeholder = "Nhap ten dang nhap"
+            })
+
+            <span class="error-text">
+                @ViewData["Err1"]
+            </span>
+        </div>
+
+        <div class="form-group">
+            <label>
+                M&#7853;t kh&#7849;u
+            </label>
+
+            @Html.Password("MatKhau", null,
+            new
+            {
+                @class = "form-control-custom",
+                @placeholder = "Nhap mat khau"
+            })
+
+            <span class="error-text">
+                @ViewData["Err2"]
+            </span>
+        </div>
+
+        <button type="submit" class="btn-login">
+            &#272;&#258;NG NH&#7852;P
+        </button>
+
+        <div class="register-link">
+            <a href="@Url.Action("DangKy", "User")">
+                Chưa có tài khoản? Đăng ký ngay
+            </a>
+        </div>
+    }
+</div>

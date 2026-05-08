@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - SachOnline</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link href="~/Content/Site.css" rel="stylesheet" />
+
+    <style>
+        /* ===== GLOBAL ===== */
+        body {
+            padding-top: 70px;
+            background: #f4f8ff;
+        }
+
+        @@media (max-width: 768px) {
+            body {
+                padding-top: 110px;
+            }
+        }
+
+        a {
+            transition: 0.3s;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(90deg, #0d6efd, #3da5ff);
+            border: none;
+        }
+
+            .navbar a {
+                color: #fff !important;
+                font-weight: 500;
+            }
+
+                .navbar a:hover {
+                    color: #e0ecff !important;
+                }
+
+        /* ===== IMAGE ===== */
+        .imgbook {
+            width: 100%;
+            transition: 0.4s;
+            border-radius: 10px;
+        }
+
+            .imgbook:hover {
+                transform: scale(1.05);
+            }
+
+        /* ===== CARD SẢN PHẨM ===== */
+        .thumbnail {
+            border-radius: 12px;
+            border: none;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+            .thumbnail:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            }
+
+            .thumbnail .caption h4 {
+                color: #0d6efd;
+                font-weight: bold;
+            }
+
+        /* ===== BUTTON ===== */
+        .btn-primary {
+            background: linear-gradient(135deg, #0d6efd, #3da5ff);
+            border: none;
+            border-radius: 8px;
+        }
+
+            .btn-primary:hover {
+                background: #0b5ed7;
+            }
+
+        /* ===== SIDEBAR ===== */
+        .list-group-item {
+            border-radius: 8px !important;
+            margin-bottom: 5px;
+        }
+
+            .list-group-item:hover {
+                background: #e7f0ff;
+                color: #0d6efd;
+            }
+
+        /* ===== SÁCH BÁN NHIỀU ===== */
+        .section-sachbannhieu {
+            margin-top: 40px;
+            margin-bottom: 60px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* ===== FOOTER ===== */
+        .so-footer {
+            margin-top: 60px;
+            padding: 50px 0 20px;
+            background: linear-gradient(135deg, #0d6efd, #3da5ff);
+            color: #fff;
+        }
+
+        .so-footer-heading {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .so-footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+            .so-footer-links li {
+                margin-bottom: 8px;
+            }
+
+        .so-footer a {
+            color: rgba(255,255,255,0.85);
+        }
+
+            .so-footer a:hover {
+                color: #fff;
+                padding-left: 5px;
+                text-decoration: none;
+            }
+
+        /* SOCIAL */
+        .so-social-btn {
+            display: block;
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            color: white;
+        }
+
+        .so-fb {
+            background: #1877f2;
+        }
+
+        .so-yt {
+            background: #ff0000;
+        }
+
+        .so-tt {
+            background: #000;
+        }
+
+        /* FOOTER BOTTOM */
+        .so-footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 15px;
+        }
+
+        /* SCROLL TOP */
+        .so-scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0d6efd;
+            color: white;
+            padding: 10px 12px;
+            border-radius: 50%;
+            display: none;
+        }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        .container-fluid {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+
+    @Html.Action("NavPartial", "SachOnline")
+
+    <!-- SLIDER -->
+    <div class="container-fluid" style="padding: 0;">
+        @Html.Action("SliderPartial", "SachOnline")
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <!-- SIDEBAR -->
+            <div class="col-md-3">
+                @Html.Action("ChuDePartial", "SachOnline")
+                <br>
+                @Html.Action("NhaXuatBanPartial", "SachOnline")
+            </div>
+
+            <!-- CONTENT -->
+            <div class="col-md-9">
+                @RenderBody()
+            </div>
+        </div>
+
+        <!-- SÁCH BÁN NHIỀU -->
+        <div class="section-sachbannhieu">
+            <hr>
+            @RenderSection("SachBanNhieu", required: false)
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="so-footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-3">
+                    <h4>📚 SachOnline</h4>
+                    <p>Ươm mầm tri thức</p>
+                    <p style="font-size:12px;">
+                        📍 06 Tran Van On, Phu Loi, TP.HCM<br>
+                        📞 08234xxxx812<br>
+                        📧 cskh@sachonline.vn
+                    </p>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="so-footer-heading">TIN TỨC</div>
+                    <ul class="so-footer-links">
+                        <li><a href="@Url.Action("GioiThieu", "SachOnline")">Giới thiệu</a></li>
+                        <li><a href="@Url.Action("LienHe", "SachOnline")">Liên hệ</a></li>
+       
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="so-footer-heading">HỖ TRỢ</div>
+                    <ul class="so-footer-links">
+                        <li><a href="#">Mua hàng</a></li>
+                        <li><a href="@Url.Action("GioHang", "GioHang")">Thanh toán</a></li>
+                        <li><a href="@Url.Action("LienHe", "SachOnline")">Đổi trả</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="so-footer-heading">KẾT NỐI</div>
+
+                    <a href="https://www.facebook.com/dhtdm2009"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="so-social-btn so-fb">
+                        Facebook
+                    </a>
+
+                    <a href="https://www.youtube.com/channel/UCBtKDWV4vp7QPl8474svFWw"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="so-social-btn so-yt">
+                        YouTube
+                    </a>
+
+                    <a href="https://zalo.me/"
+                        rel="noopener noreferrer"
+                        class="so-social-btn so-tt">
+                        Zalo
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="so-footer-bottom">
+                © 2026 SachOnline
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TOP -->
+    <a href="#" class="so-scroll-top" id="scrollTop">↑</a>
+
+    <script>
+        $(document).ready(function () {
+
+            $('#promotionCarousel').carousel({
+                interval: 3000,
+                pause: "hover",
+                wrap: true
+            });
+
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 200)
+                    $('#scrollTop').fadeIn();
+                else
+                    $('#scrollTop').fadeOut();
+            });
+
+            $('#scrollTop').click(function (e) {
+                e.preventDefault();
+                $('html, body').animate({ scrollTop: 0 }, 400);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
